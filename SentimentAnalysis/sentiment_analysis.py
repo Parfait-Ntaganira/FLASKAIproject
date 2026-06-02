@@ -9,8 +9,11 @@ def sentiment_analyzer(text_to_analyse):
     header = {"grpc-metadata-mm-model-id": "sentiment_aggregated-bert-workflow_lang_multi_stock"} # Set the headers required for the API request 
     response = requests.post(url, json = myobj, headers=header) # Send a POST request to the API with the text and headers 
     #answer = (response.text)
-    formatted_response = json.loads(response.text) # Return the response text from the API
-
-    label = formatted_response['documentSentiment']['label']
-    score = formatted_response['documentSentiment']['score']
+    if response.status_code == 200:
+        formatted_response = json.loads(response.text) # Return the response text from the API
+        label = formatted_response['documentSentiment']['label']
+        score = formatted_response['documentSentiment']['score']
+    else:
+        label = None
+        score = None
     return {'label': label, 'score': score}
